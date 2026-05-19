@@ -1,0 +1,17 @@
+{
+  "configurations": [
+    {
+      "name": "Emscripten",
+      "includePath": [
+        "${workspaceFolder}/src",
+        "C:/Users/trish/Desktop/emsdk/upstream/emscripten/cache/sysroot/include",
+        "C:/Users/trish/Desktop/emsdk/upstream/emscripten/cache/sysroot/include/SDL2"
+      ],
+      "defines": ["__EMSCRIPTEN__"],
+      "compilerPath": "C:/Users/trish/Desktop/emsdk/upstream/bin/clang.exe",
+      "cppStandard": "c++17",
+      "intelliSenseMode": "clang-x64"
+    }
+  ],
+  "version": 4
+}

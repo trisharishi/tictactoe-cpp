@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TicTacToe</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0f0f1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      color: #cdd6f4;
+    }
+
+    h1 {
+      font-size: 2rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      color: #cba6f7;
+    }
+
+    #status {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: #a6e3a1;
+      min-height: 1.5rem;
+      transition: color 0.3s;
+    }
+
+    canvas {
+      display: block;
+      border: 2px solid #313244;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    #hint {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: #585b70;
+    }
+  </style>
+</head>
+<body>
+  <h1>TicTacToe</h1>
+  <div id="status">Loading...</div>
+  <canvas id="canvas"></canvas>
+  <p id="hint">Click a square to play</p>
+
+  <script>
+    function updateStatus(msg) {
+      const el = document.getElementById('status');
+      el.textContent = msg;
+      // Change colour based on state
+      if (msg.includes('wins'))       el.style.color = '#f38ba8';
+      else if (msg.includes('draw'))  el.style.color = '#fab387';
+      else                            el.style.color = '#a6e3a1';
+    }
+
+    // Tell Emscripten which canvas to target
+    var Module = {
+      canvas: (function() { return document.getElementById('canvas'); })()
+    };
+  </script>
+
+  <!-- Emscripten-generated JS (loads the .wasm automatically) -->
+  <script src="tictactoe.js"></script>
+</body>
+</html>

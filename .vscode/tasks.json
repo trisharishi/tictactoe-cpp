@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build-web",
+      "type": "shell",
+      "command": "emcc",
+      "args": [
+        "src/main.cpp", "src/game.cpp",
+        "-s", "USE_SDL=2",
+        "-s", "WASM=1",
+        "-O2",
+        "-o", "docs/tictactoe.js"
+      ],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}
