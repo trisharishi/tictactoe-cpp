@@ -1,0 +1,7 @@
+# Compiled native binary
+tictactoe
+tictactoe.exe
+*.o
+
+# VS Code settings (optional: remove these two lines if you want to share your VS Code config with teammates)
+.vscode/
